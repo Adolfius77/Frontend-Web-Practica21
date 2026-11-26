@@ -4,10 +4,10 @@
 router-outlet es como Outlet en React Router. routerLink es como Link. routerLinkActive es como NavLink con su clase activa
 
 ¿por qué la ruta comodín (**) va al final y la ruta vacía necesita pathMatch: 'full'?
-La ruta ** va al final porque coincide con todo y Angular toma la primera que encuentra. Si va antes, se traga las demas. La ruta vacia necesita pathMatch full porque la cadena vacia es prefijo de todas las rutas; sin eso siempre redirigiria a /clases.
+La ruta ** va al final porque coincide con todo y Angular toma la primera que encuentra. Si va antes, se traga las demas. La ruta vacia necesita pathMatch full porque la cadena vacia es prefijo de todas las rutas,  sin eso siempre redirigiria a /clases.
 
 ¿dónde vive el valor de un campo en un formulario reactivo y en qué se diferencia del useState de React?
-El valor vive en el FormControl, dentro del FormGroup del componente. Se lee con f.nombre.value. Con useState el valor suelto lo actualizas vos; aca el control ya trae el valor, la validacion y el estado de touched.
+El valor vive en el FormControl, dentro del FormGroup del componente. Se lee con f.nombre.value. Con useState el valor suelto lo actualizas vos,  aca el control ya trae el valor, la validacion y el estado de touched.
 
 ¿qué regresa un validador propio cuando el valor es válido y cuando no, y cómo se relaciona con hasError?
 Si el valor esta bien regresa null. Si esta mal regresa un objeto, por ejemplo multiploDe con el dato. Angular lo guarda en errors y hasError('multiploDe') es true cuando esa clave existe.
