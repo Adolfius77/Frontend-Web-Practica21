@@ -10,8 +10,7 @@
     
     @if (f.nombre.touched && f.nombre.hasError('required')) {
       <span class="error">El nombre es obligatorio.</span>
-    }
-    @if (f.nombre.hasError('maxlength')) {
+    } @else if (f.nombre.touched && f.nombre.hasError('maxlength')) {
       <span class="error">Máximo 80 caracteres.</span>
     }
   </div>
@@ -24,6 +23,9 @@
           <option [value]="c">{{ c }}</option>
         }
       </select>
+      @if (f.categoria.touched && f.categoria.hasError('required')) {
+        <span class="error">Elige una categoría.</span>
+      }
     </div>
 
     <div class="campo">
@@ -48,6 +50,8 @@
     <span class="contador">{{ f.descripcion.value.length }} / 255</span>
     @if (f.descripcion.touched && f.descripcion.hasError('required')) {
       <span class="error">La descripción es obligatoria.</span>
+    } @else if (f.descripcion.touched && f.descripcion.hasError('maxlength')) {
+      <span class="error">Máximo 255 caracteres.</span>
     }
   </div>
 
@@ -58,7 +62,10 @@
         <option [value]="img">{{ img }}</option>
       }
     </select>
-    <!-- <img class="vista-previa" [src]="apiUrl + f.imagen.value" alt="" /> -->
+    @if (f.imagen.touched && f.imagen.hasError('required')) {
+      <span class="error">Elige una imagen.</span>
+    }
+    <img class="vista-previa" [src]="apiUrl + f.imagen.value" alt="Vista previa de la imagen" />
   </div>
 
   <div class="acciones">

@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CATEGORIAS, type Categoria, type ClaseNueva } from '../../modelos/clase';
+import { API_URL } from '../../config';
 import { multiploDe } from '../../validadores/multiplo-de';
 
 
@@ -17,6 +18,7 @@ const IMAGENES = Array.from({ length: 8 }, (_, i) => `/img/clase-0${i + 1}.jpg`)
 export class FormularioClase {
   protected readonly categorias = CATEGORIAS;
   protected readonly imagenes = IMAGENES;
+  protected readonly apiUrl = API_URL;
 
   protected readonly listo = signal<ClaseNueva | null>(null);
 
